@@ -178,7 +178,8 @@ static void sdFlush() {
 
 static void initIMU() {
   Wire.begin(I2C_SDA, I2C_SCL);
-  imu.begin(Wire, 0);
+  delay(100);
+  imu.begin(Wire, 1);
 
   if (imu.status != ICM_20948_Stat_Ok) {
     Serial.printf("# IMU init failed: %s — check wiring and restart.\n",
@@ -193,12 +194,12 @@ static void initIMU() {
   imu.lowPower(false);
 
   ICM_20948_fss_t fss;
-  fss.a = dA_04G;
-  fss.g = dG_500DPS;
+  fss.a = gpm4;
+  fss.g = dps500;
   imu.setFullScale((ICM_20948_Internal_Acc | ICM_20948_Internal_Gyr), fss);
 
   ICM_20948_dlpcfg_t dlp;
-  dlp.a = acc_d23bw_n34bw4;
+  dlp.a = acc_d23bw9_n34bw4;
   dlp.g = gyr_d23bw9_n35bw9;
   imu.setDLPFcfg((ICM_20948_Internal_Acc | ICM_20948_Internal_Gyr), dlp);
   imu.enableDLPF(ICM_20948_Internal_Acc, true);
